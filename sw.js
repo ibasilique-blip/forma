@@ -1,7 +1,7 @@
 'use strict';
 const ROOT = self.registration.scope;
 const PREFIX = 'forma-coach:' + ROOT + ':';
-const VERSION = '2026-12-19.1';
+const VERSION = '2026-12-19.2';
 const CACHE = PREFIX + VERSION;
 const files = ['index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 const urls = files.map(name => new URL(name, ROOT).href);

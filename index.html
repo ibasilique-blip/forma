@@ -271,6 +271,28 @@ body{padding-top:env(safe-area-inset-top,0px);padding-left:env(safe-area-inset-l
 @media(min-width:731px) and (max-width:930px){.device{gap:5px}header nav{gap:14px}.offline{font-size:.76rem}header{gap:7px}}
 @media(max-width:730px){.device{gap:8px}.offline{font-size:.8rem}.device .ico{width:34px}header{row-gap:2px}}
 @media(max-width:365px){.device{gap:5px}.offline{font-size:.74rem}.logo{font-size:1.23rem}}
+dialog h2{hyphens:none;text-wrap:initial}
+@media(max-width:730px){
+ .hero{display:flex;flex-direction:column;align-items:stretch;padding:24px 22px 0}
+ .hero .copy{order:1}
+ .hero .track{order:2;flex:none;width:calc(100% + 44px);margin:8px -22px -2px}
+ .hero .meta{font-size:.85rem}
+ .read .part{padding:16px}
+ .read .part .case{padding:12px 14px;margin-top:13px}
+ .read .part .source{margin-top:14px;font-size:.84rem}
+ .read .part p{line-height:1.48}
+ .read .focus>.tight{margin-top:4px}
+ dialog h2{font-size:1.38rem}
+}
+@media(max-width:365px){
+ .hero{padding:19px 17px 0}
+ .hero .track{width:calc(100% + 34px);margin:8px -17px -2px}
+ .hero .actions{gap:10px}
+ .hero .actions .meta{font-size:.78rem}
+ .hero .actions .primary{padding:12px 14px}
+ dialog{padding:18px}
+ dialog h2{font-size:1.23rem}
+}
 </style></head>
 <body>
 <noscript><section style="margin:10vw auto;width:85%;max-width:650px"><h1>Форма</h1><p class="sub">Чтобы начать занятие, открой сохранённый HTML в браузере с поддержкой JavaScript. Для первой загрузки понадобится интернет.</p></section></noscript>
@@ -509,7 +531,7 @@ function stage(){
   const text=s.byStep?`<div class="sheet part"><div class="meta teal">Мысль ${step+1} из 3</div><h2 class="tight">${part[0]}</h2><p class="tight">${part[1]}</p>
   ${step===2?`<div class="case"><strong>Пример</strong><p>${L.example}</p></div>${source(i)}`:''}</div>`:sheet(i);
   return `<article class="narrow read">${top}<div class="focus"><h1>${L.title}</h1><p class="sub">${L.hook}</p>
-  <div class="tight">${btn('switchMode',s.byStep?'Весь урок':'Читать по шагам','small','aria-pressed="'+Boolean(s.byStep)+'"')}</div>
+  <div class="tight">${btn('switchMode',s.byStep?'Весь урок':'Читать по шагам','small')}</div>
   ${text}<div class="actions">${s.byStep&&step<2?btn('step','Дальше'):btn('check','Проверить себя')}${s.byStep&&step?btn('prevStep','Назад','ghost'):btn('pause','На сегодня всё','ghost')}</div></div></article>`
  }
  const checked=x.ans!==0, ok=x.ans===1, exam=['demo','exam'].includes(a.mode),afterLesson=a.mode==='lesson';
